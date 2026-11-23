@@ -1,0 +1,26 @@
+{
+  "name": "live-link",
+  "description": "Publish websites and documents, offer a website for sale and create customer payment links.",
+  "homepage": "https://live.link/start",
+  "repository": "https://github.com/Melade-Inc/live-link-skill",
+  "license": "Apache-2.0",
+  "keywords": [
+    "publishing",
+    "websites",
+    "documents",
+    "hosting",
+    "mcp"
+  ],
+  "displayName": "live.link",
+  "author": {
+    "name": "YourAI, Inc.",
+    "email": "info@live.link",
+    "url": "https://live.link"
+  },
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://live.link/help/connect-claude-chatgpt",
+  "supportUrl": "https://live.link/support",
+  "privacyPolicyUrl": "https://live.link/privacy",
+  "termsOfServiceUrl": "https://live.link/terms",
+  "version": "0.1.8"
+}

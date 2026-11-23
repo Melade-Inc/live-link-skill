@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "live-link": {
+      "type": "streamable-http",
+      "url": "https://app.live.link/mcp"
+    }
+  }
+}

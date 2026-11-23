@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "live-link": {
+      "type": "http",
+      "url": "https://app.live.link/mcp"
+    }
+  }
+}

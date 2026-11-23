@@ -1,0 +1,12 @@
+{
+  "name": "live-link-skill",
+  "description": "Publish websites and documents, offer a website for sale and create customer payment links.",
+  "mcpServers": {
+    "live-link": {
+      "url": "https://app.live.link/mcp",
+      "type": "http"
+    }
+  },
+  "contextFileName": "GEMINI.md",
+  "version": "0.1.8"
+}

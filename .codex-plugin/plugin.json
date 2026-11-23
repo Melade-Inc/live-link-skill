@@ -1,0 +1,47 @@
+{
+  "name": "live-link",
+  "mcpServers": "./.mcp.json",
+  "description": "Publish websites and documents, offer a website for sale and create customer payment links.",
+  "homepage": "https://live.link/start",
+  "repository": "https://github.com/Melade-Inc/live-link-skill",
+  "license": "Apache-2.0",
+  "keywords": [
+    "publishing",
+    "websites",
+    "documents",
+    "hosting",
+    "mcp"
+  ],
+  "author": {
+    "name": "YourAI, Inc.",
+    "email": "info@live.link",
+    "url": "https://live.link"
+  },
+  "interface": {
+    "displayName": "live.link",
+    "shortDescription": "Publish and sell your work",
+    "longDescription": "Save a website or document you make with your AI, preview a private version, and publish it at a link you control. Update the same address or turn it off. You can also create a payment link for a customer, offer a website for sale, arrange an ownership transfer and set a Renewal fee for ongoing work. You choose the amount and terms. Customers review and pay outside the chat through Stripe. Requires a live.link account.",
+    "developerName": "YourAI, Inc.",
+    "category": "Productivity",
+    "capabilities": [
+      "Save and preview private versions",
+      "Publish and update a website or document",
+      "Turn a published link off",
+      "Create a payment link for a customer",
+      "Offer a website for sale and set a Renewal fee"
+    ],
+    "websiteURL": "https://live.link",
+    "supportURL": "https://live.link/support",
+    "privacyPolicyURL": "https://live.link/privacy",
+    "termsOfServiceURL": "https://live.link/terms",
+    "defaultPrompt": [
+      "Save this menu privately and show me a preview.",
+      "Publish the approved menu at the address I chose.",
+      "Make a one-time $100 payment link for roofing services."
+    ],
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  },
+  "skills": "./skills/",
+  "version": "0.1.8"
+}

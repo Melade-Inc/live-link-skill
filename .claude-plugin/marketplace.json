@@ -1,0 +1,17 @@
+{
+  "name": "live-link",
+  "owner": {
+    "name": "YourAI, Inc.",
+    "email": "info@live.link"
+  },
+  "plugins": [
+    {
+      "name": "live-link",
+      "source": "./",
+      "description": "Publish websites and documents, offer a website for sale and create customer payment links."
+    }
+  ],
+  "metadata": {
+    "description": "The live.link plugin for publishing and selling work made with Claude."
+  }
+}

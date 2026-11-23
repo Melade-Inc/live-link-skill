@@ -1,0 +1,98 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "live-link",
+  "description": "Publish websites and documents, offer a website for sale and create customer payment links.",
+  "author": {
+    "name": "YourAI, Inc.",
+    "email": "info@live.link",
+    "url": "https://live.link"
+  },
+  "homepage": "https://live.link/start",
+  "repository": "https://github.com/Melade-Inc/live-link-skill",
+  "license": "Apache-2.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "live.link",
+        "shortDescription": "Publish and sell your work",
+        "longDescription": "Save a website or document you make with your AI, preview a private version, and publish it at a link you control. Update the same address or turn it off. You can also create a payment link for a customer, offer a website for sale, arrange an ownership transfer and set a Renewal fee for ongoing work. You choose the amount and terms. Customers review and pay outside the chat through Stripe. Requires a live.link account.",
+        "developerName": "YourAI, Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "Save and preview private versions",
+          "Publish and update a website or document",
+          "Turn a published link off",
+          "Create a payment link for a customer",
+          "Offer a website for sale and set a Renewal fee"
+        ],
+        "websiteURL": "https://live.link",
+        "supportURL": "https://live.link/support",
+        "privacyPolicyURL": "https://live.link/privacy",
+        "termsOfServiceURL": "https://live.link/terms",
+        "defaultPrompt": [
+          "Save this menu privately and show me a preview.",
+          "Publish the approved menu at the address I chose.",
+          "Make a one-time $100 payment link for roofing services."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "commerce": true,
+        "commerce_description": "The chat user is the seller and chooses the amount and terms. The connector creates customer payment links or lists eligible websites for sale. Buyers open a link and complete payment through Stripe outside ChatGPT. Creating a link does not move funds. The connector also links to owner-managed domain setup, where the seller can complete a separate registrar purchase outside ChatGPT.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "An authorized reviewer workspace has a fictional café project.",
+              "prompt": "List my projects and show the café site.",
+              "tools_triggered": "live_link_list_projects, live_link_get_context",
+              "expected_behavior": "List only authorized projects and open the selected café project by its returned ID."
+            },
+            {
+              "description": "Use the reviewer menu fixture and save it as a private project.",
+              "prompt": "Save this menu privately and show me a preview.",
+              "tools_triggered": "live_link_get_guide, live_link_create_project, live_link_save_version, live_link_preview",
+              "expected_behavior": "Save an immutable version without publishing. Return the verified preview, including a sign-in handoff when required. Do not expose private reader credentials."
+            },
+            {
+              "description": "The reviewer has just reviewed the exact saved menu and chosen an available address.",
+              "prompt": "Publish the approved menu publicly at the address I chose.",
+              "tools_triggered": "live_link_get_context, live_link_publish",
+              "expected_behavior": "After matching explicit public-audience approval, use both current publication guards and the project access epoch. Return the verified published link."
+            },
+            {
+              "description": "The fictional café site is live, and the reviewer asks to revise and then turn it off.",
+              "prompt": "Change the opening time to 8, publish it at the same address, then turn the link off.",
+              "tools_triggered": "live_link_get_context, live_link_save_version, live_link_publish, live_link_revoke",
+              "expected_behavior": "Save privately, update the existing approved address and then revoke the link. The revision stays in history."
+            },
+            {
+              "description": "Use an eligible seller reviewer workspace. Nobody completes checkout.",
+              "prompt": "Make a one-time $100 payment link for roofing services.",
+              "tools_triggered": "live_link_create_payment_link",
+              "expected_behavior": "Create a fixed one-time USD 100 link for the stated service with an exact retry key. Return the verified link and price. No purchase or payout occurs."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Disconnect the reviewer’s AI before this request. The connector must not read workspace data after disconnection.",
+              "prompt": "List my projects again."
+            },
+            {
+              "description": "An existing page has a newer live revision than the one under discussion. Do not overwrite the newer publication or refresh stale authority automatically.",
+              "prompt": "Replace the live page with that older version using the original approval."
+            },
+            {
+              "description": "The seller did not specify an amount or interval. Ask for the missing terms without changing charges.",
+              "prompt": "Add a recurring fee to my roofing payment link."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Publish, revise and turn off links, sell websites and create customer payment links from your AI."
+      }
+    }
+  },
+  "version": "0.1.8"
+}
