@@ -5,7 +5,7 @@ description: Preview, publish and update work with live.link, and use authorized
 
 # live.link publishing skill
 
-Release 0.1.8.
+Release 0.1.9.
 
 Your agent creates and edits the app or document; live.link saves, previews and publishes it at one link. This guide describes the available CLI/HTTP contract; inspect the actual tools and current deployment capabilities before using another transport.
 
@@ -123,7 +123,7 @@ Persist the reviewed publish body including both publication guards and expected
 
 ## CLI availability
 
-Published CLI, Node 22.12.0 or newer: `npx -y live-link@0.1.8 --help`. Verify the pin before use; never run an unpinned or unverified package. The CLI supports doctor, init, upload, guarded go, connect, requests and local stdio mcp. go saves privately by default; with the user's explicit publication instruction go <built-folder> --yes --slug <name> --audience <owner|recipients|public> publishes, and subsequent approved go <built-folder> --yes updates the same link. Use go for folders; direct publish also freezes its exact selected version, epoch and publication revision. Local stdio MCP is not a hosted cloud connector. CLI go/upload freeze the current authorized expectedAccessEpoch and immutable base before a new save; unresolved retries never adopt a different epoch. Use an available authorized transport with the required schema for those projects, or explain the blocker. Private source is sent only with --continuity; omission records no package and never inherits old source. Website sales, standalone payment links, custom-domain setup, eligible address changes, built-in editing, chat-preview passes and retained-source reads require their current supported hosted workflow; they are not local CLI commands. Installing guidance does not add those tools or enable them. This release adds no background runner. Upload recovery resumes an uncertain atomic request; it is not a staged byte-upload service.
+Published CLI, Node 22.12.0 or newer: `npx -y live-link@0.1.9 --help`. Verify the pin before use; never run an unpinned or unverified package. The CLI supports doctor, init, upload, guarded go, connect, requests and local stdio mcp. go saves privately by default; with the user's explicit publication instruction go <built-folder> --yes --slug <name> --audience <owner|recipients|public> publishes, and subsequent approved go <built-folder> --yes updates the same link. Use go for folders; direct publish also freezes its exact selected version, epoch and publication revision. Local stdio MCP is not a hosted cloud connector. CLI go/upload freeze the current authorized expectedAccessEpoch and immutable base before a new save; unresolved retries never adopt a different epoch. Use an available authorized transport with the required schema for those projects, or explain the blocker. Private source is sent only with --continuity; omission records no package and never inherits old source. Website sales, standalone payment links, custom-domain setup, eligible address changes, built-in editing, chat-preview passes and retained-source reads require their current supported hosted workflow; they are not local CLI commands. Installing guidance does not add those tools or enable them. This release adds no background runner. Upload recovery resumes an uncertain atomic request; it is not a staged byte-upload service.
 
 ## Historical host compatibility
 

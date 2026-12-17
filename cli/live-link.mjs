@@ -570,7 +570,7 @@ var init_src = __esm({
       setup: "https://app.live.link/settings",
       openapi: "https://app.live.link/api/v1/openapi",
       // Release metadata is built into immutable bytes. Local candidates require publication and exact-byte verification before becoming available.
-      distribution: { status: "published", package: "live-link", version: "0.1.8", install: "npx -y live-link@0.1.8", node: ">=22.12.0", skill: "npx skills add Melade-Inc/live-link-skill --skill live-link", installScript: null },
+      distribution: { status: "published", package: "live-link", version: "0.1.9", install: "npx -y live-link@0.1.9", node: ">=22.12.0", skill: "npx skills add Melade-Inc/live-link-skill --skill live-link", installScript: null },
       hostedMcp: { status: "available", url: "https://app.live.link/mcp", transport: "streamable-http" },
       agentOAuth: { status: "available", issuer: "https://app.live.link", authorization: "explicit browser consent", resource: "https://app.live.link/mcp" },
       authentication: { type: "bearer", environment: "LIVE_LINK_TOKEN", scopes: ["artifact:read", "artifact:write", "artifact:publish"] },
@@ -619,7 +619,7 @@ Publish exactly what you previewed. The live origin loads only the files saved i
 var cliVersion, clientHeader;
 var init_version = __esm({
   "packages/cli/src/version.mjs"() {
-    cliVersion = "0.1.8";
+    cliVersion = "0.1.9";
     clientHeader = `live-link-cli/${cliVersion}`;
   }
 });

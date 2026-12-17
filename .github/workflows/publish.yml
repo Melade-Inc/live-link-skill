@@ -25,7 +25,7 @@ jobs:
           import assert from 'node:assert/strict';
           import { createHash } from 'node:crypto';
           import { lstat, readFile, readdir } from 'node:fs/promises';
-          const checks = {"cli/live-link.mjs":{"sha256":"3c978e5180df45bc31295f581bcb5661bb2d1d01bfaa56f6dab513cbb811e67d","mode":493},"cli/README.md":{"sha256":"f3f1208aa2b16b2e5a32239513808b7047f526812cb0a8d30019744d2fb01817","mode":420},"cli/LICENSE":{"sha256":"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30","mode":420},"cli/NOTICE":{"sha256":"e0b21b2c4767e406b53536be1c57fc51065fcdf78154dca09b0fa9c889be0430","mode":420},"cli/THIRD_PARTY_NOTICES":{"sha256":"bb5c52d685d8d8e8c2a53c52fb176aed7bd5de328b2ff6e792cdb85d60ecc604","mode":420},"cli/package.json":{"sha256":"efc25e8f13757bb9f1fbcfc3d39c67b721764e8970372f65de443d0905554cdc","mode":420},"LICENSE":{"sha256":"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30","mode":420},"NOTICE":{"sha256":"e0b21b2c4767e406b53536be1c57fc51065fcdf78154dca09b0fa9c889be0430","mode":420},"THIRD_PARTY_NOTICES":{"sha256":"bb5c52d685d8d8e8c2a53c52fb176aed7bd5de328b2ff6e792cdb85d60ecc604","mode":420}};
+          const checks = {"cli/live-link.mjs":{"sha256":"0cb3767eb715f64bb4fb7716b8b3ccfa48c6829cfe230ec39b73c4637c3bdfea","mode":493},"cli/README.md":{"sha256":"dcda2babd9a21b107606f473f15a0a8aeb9104ebeedb73ccd84573045e509efe","mode":420},"cli/LICENSE":{"sha256":"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30","mode":420},"cli/NOTICE":{"sha256":"e0b21b2c4767e406b53536be1c57fc51065fcdf78154dca09b0fa9c889be0430","mode":420},"cli/THIRD_PARTY_NOTICES":{"sha256":"bb5c52d685d8d8e8c2a53c52fb176aed7bd5de328b2ff6e792cdb85d60ecc604","mode":420},"cli/package.json":{"sha256":"ad2a342338a42f9ea4fa44730a027885689b09e4a7380a7535d7e82aef1ea05a","mode":420},"LICENSE":{"sha256":"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30","mode":420},"NOTICE":{"sha256":"e0b21b2c4767e406b53536be1c57fc51065fcdf78154dca09b0fa9c889be0430","mode":420},"THIRD_PARTY_NOTICES":{"sha256":"bb5c52d685d8d8e8c2a53c52fb176aed7bd5de328b2ff6e792cdb85d60ecc604","mode":420}};
           assert.deepEqual((await readdir('cli')).sort(), Object.keys(checks).filter(p => p.startsWith('cli/')).map(p => p.slice(4)).sort());
           for (const [file, expected] of Object.entries(checks)) {
             const info = await lstat(file);
@@ -43,5 +43,3 @@ jobs:
       - name: Publish with provenance
         working-directory: cli
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
